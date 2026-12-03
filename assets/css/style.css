@@ -1,0 +1,173 @@
+/* style.css - Lab9Web */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 15px;
+    background: #eef1f4;
+    color: #2b2b2b;
+}
+
+a { color: #1d5d9b; }
+code { background: #f0f0f0; padding: 1px 5px; font-size: 13px; }
+
+.wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---- header ---- */
+.topbar {
+    background: #1f3a5f;
+    color: #fff;
+    padding: 12px 0;
+}
+.topbar .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar .logo { color: #fff; font-size: 20px; font-weight: bold; text-decoration: none; }
+.topbar .sub { color: #b9c7d8; font-size: 13px; }
+.topbar .logout { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.topbar .logout button {
+    background: transparent; color: #fff; border: 1px solid #8fa6c2;
+    padding: 3px 10px; cursor: pointer; font-size: 13px;
+}
+.topbar .logout button:hover { background: #2c4d78; }
+
+/* ---- menu ---- */
+.menu { background: #fff; border-bottom: 1px solid #d5dbe1; }
+.menu .wrap { display: flex; gap: 4px; }
+.menu a {
+    display: inline-block;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #444;
+    border-bottom: 3px solid transparent;
+}
+.menu a:hover { color: #1f3a5f; background: #f5f7f9; }
+.menu a.aktif { color: #1f3a5f; font-weight: bold; border-bottom-color: #e0a526; }
+
+/* ---- konten ---- */
+main.wrap {
+    background: #fff;
+    margin-top: 20px;
+    padding: 20px 24px 28px;
+    border: 1px solid #d5dbe1;
+    min-height: 300px;
+}
+h2 { margin-top: 0; color: #1f3a5f; }
+h3 { margin-top: 28px; font-size: 17px; }
+
+.footer {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+    padding: 16px;
+}
+
+/* ---- tabel ---- */
+.tabel { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.tabel th, .tabel td { border: 1px solid #d0d6dc; padding: 7px 10px; text-align: left; vertical-align: middle; }
+.tabel th { background: #e8edf2; font-weight: 600; }
+.tabel tr:nth-child(even) td { background: #fafbfc; }
+.tabel .kosong { text-align: center; color: #888; padding: 16px; }
+.tabel .aksi { white-space: nowrap; }
+.tabel .aksi form { display: inline; }
+
+/* ---- tombol ---- */
+.btn {
+    display: inline-block;
+    background: #1d5d9b;
+    color: #fff;
+    border: 1px solid #174d82;
+    padding: 6px 14px;
+    text-decoration: none;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.btn:hover { background: #174d82; }
+.btn-kecil { padding: 3px 9px; font-size: 13px; }
+.btn-edit { background: #e0a526; border-color: #c48e1a; color: #222; }
+.btn-edit:hover { background: #c48e1a; }
+.btn-hapus { background: #c0392b; border-color: #a5301f; }
+.btn-hapus:hover { background: #a5301f; }
+.btn-abu { background: #888; border-color: #777; }
+.btn-abu:hover { background: #6d6d6d; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.form-cari input { padding: 5px 8px; border: 1px solid #bbb; width: 200px; }
+.form-cari button { padding: 5px 10px; border: 1px solid #bbb; background: #f2f2f2; cursor: pointer; }
+
+/* ---- form ---- */
+.form { max-width: 460px; }
+.form label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: 14px; }
+.form label i { font-weight: normal; color: #888; font-size: 12px; }
+.form input, .form textarea {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #b8c0c8;
+    font-family: inherit;
+    font-size: 14px;
+}
+.form input:focus, .form textarea:focus { outline: none; border-color: #1d5d9b; }
+.form .err { color: #c0392b; font-size: 13px; }
+.form .tombol { margin-top: 16px; display: flex; gap: 8px; }
+
+/* ---- pesan ---- */
+.alert { padding: 9px 12px; margin-bottom: 16px; border-left: 4px solid; font-size: 14px; }
+.alert-sukses { background: #e7f4ea; border-color: #2e8b47; color: #1e5e30; }
+.alert-gagal { background: #fbeaea; border-color: #c0392b; color: #8a2419; }
+
+/* ---- dashboard ---- */
+.kotak-info { display: flex; gap: 16px; margin: 16px 0; }
+.kotak-info div {
+    border: 1px solid #d0d6dc;
+    border-top: 3px solid #1f3a5f;
+    padding: 12px 18px;
+    min-width: 170px;
+}
+.kotak-info .angka { display: block; font-size: 28px; font-weight: bold; color: #1f3a5f; }
+
+/* ---- login & 404 ---- */
+.kotak-login { max-width: 380px; margin: 10px auto; }
+.kotak-login .ket { color: #666; font-size: 13px; }
+.hal-404 { text-align: center; padding: 40px 0; }
+.hal-404 h2 { font-size: 26px; }
+
+@media (max-width: 600px) {
+    .kotak-info { flex-direction: column; }
+    .tabel { font-size: 13px; }
+    main.wrap { padding: 16px; }
+}
+
+/* ================= Praktikum 10 ================= */
+.layout { display: flex; gap: 20px; align-items: flex-start; margin-top: 20px; }
+.layout main { flex: 1; min-width: 0; background: #fff; padding: 20px 24px 28px; border: 1px solid #d5dbe1; min-height: 300px; }
+main.wrap { margin-top: 0; }
+
+.sidebar { width: 190px; flex-shrink: 0; background: #fff; border: 1px solid #d5dbe1; display: flex; flex-direction: column; }
+.sidebar a { padding: 10px 14px; text-decoration: none; color: #444; border-left: 3px solid transparent; border-bottom: 1px solid #eef1f4; }
+.sidebar a:hover { background: #f5f7f9; color: #1f3a5f; }
+.sidebar a.aktif { color: #1f3a5f; font-weight: bold; border-left-color: #e0a526; background: #fafbfc; }
+.sidebar a.sub-link { padding-left: 26px; font-size: 13px; }
+
+.form .field { margin-bottom: 4px; }
+.form .field > label { display: block; margin: 12px 0 4px; font-weight: 600; font-size: 14px; }
+.form .wajib { color: #c0392b; }
+.form select { width: 100%; padding: 7px 9px; border: 1px solid #b8c0c8; font-family: inherit; font-size: 14px; background: #fff; }
+.form .opsi-group { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.form label.opsi { display: inline-flex; align-items: center; gap: 5px; margin: 0; font-weight: normal; }
+.form label.opsi input { width: auto; }
+.form .hint { display: block; color: #888; font-size: 12px; margin-top: 3px; }
+.form .err { display: block; color: #c0392b; font-size: 13px; margin-top: 3px; }
+.form-lebar { max-width: 560px; }
+
+.kotak-hasil { background: #f7f9fb; border: 1px solid #d0d6dc; padding: 10px 14px; margin: 14px 0; }
+
+@media (max-width: 700px) {
+    .layout { flex-direction: column; }
+    .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; }
+    .sidebar a { border-bottom: none; }
+}

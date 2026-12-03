@@ -1,0 +1,23 @@
+# .htaccess - URL rewrite untuk Lab10Web
+# Pastikan mod_rewrite aktif dan AllowOverride All pada htdocs.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Ubah sesuai nama folder project di htdocs (mis. /Lab10Web/ atau /lab10_php_oop/).
+    # Jika project berada di root domain / virtual host, gunakan: RewriteBase /
+    RewriteBase /Lab10Web/
+
+    # Folder/file internal tidak boleh dibuka langsung dari browser
+    RewriteRule ^(class|helpers|module|template)(/|$) - [F,L]
+    RewriteRule ^(config\.php|database\.sql)$ - [F,L]
+
+    # Permintaan yang sudah ke index.php dibiarkan (mencegah rewrite berulang)
+    RewriteRule ^index\.php - [L]
+
+    # Jika bukan file/folder asli, teruskan ke front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php/$1 [QSA,L]
+</IfModule>
